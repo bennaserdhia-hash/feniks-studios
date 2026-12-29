@@ -40,6 +40,21 @@
     "vertical": true
   },
   {
+    "id": "burger-addict-le-truff",
+    "title": "Burger Addict — Le Truff",
+    "category": "Publicité",
+    "categoryLabel": "Publicité - Format vertical",
+    "image": "/portfolio/burger-addict-le-truff.png",
+    "youtubeId": "VC75bYCnyYU",
+    "vimeoId": "",
+    "description": "Pour le lancement du Truff, Burger Addict nous a confié sa publicité. On est partis chercher la truffe en forêt, avant de passer en cuisine.",
+    "details": [
+      "Le film part d’une histoire plutôt que d’un simple plan sur l’assiette : la recherche de la truffe, la préparation du burger, puis Le Truff prêt à être servi. Il est tourné au format vertical pour les réseaux sociaux."
+    ],
+    "vertical": true,
+    "overlay": true
+  },
+  {
     "id": "ufo-bns",
     "title": "UFO BNS",
     "category": "Publicité",

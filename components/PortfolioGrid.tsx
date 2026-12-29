@@ -7,6 +7,15 @@ import { Video } from "@/lib/portfolio";
 // Espacement vertical entre cartes (équiv. gap-y-9 = 2.25rem)
 const ROW_GAP = 36;
 
+/** Dernière d'une série impaire de vignettes verticales : sur mobile elle
+ *  n'a pas de voisine, elle prend donc toute la largeur (sinon trou à droite). */
+function isLoneVertical(list: Video[], i: number): boolean {
+  if (!list[i].vertical || list[i + 1]?.vertical) return false;
+  let start = i;
+  while (start > 0 && list[start - 1].vertical) start--;
+  return (i - start) % 2 === 0;
+}
+
 export default function PortfolioGrid({ works }: { works: Video[] }) {
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
@@ -108,11 +117,16 @@ export default function PortfolioGrid({ works }: { works: Video[] }) {
         ref={gridRef}
         className="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-9 items-stretch"
       >
-        {shown.map((w) => (
+        {shown.map((w, i) => (
           // Sur mobile : cartes horizontales en pleine largeur (col-span-2),
           // vignettes verticales à mi-largeur → les deux Shorts côte à côte.
           // Dès sm : toutes les cartes occupent une colonne.
-          <div key={w.id} className={w.vertical ? "col-span-1" : "col-span-2 sm:col-span-1"}>
+          <div
+            key={w.id}
+            className={
+              w.vertical && !isLoneVertical(shown, i) ? "col-span-1" : "col-span-2 sm:col-span-1"
+            }
+          >
             <WorkCard work={w} instant={active !== null} fillVertical />
           </div>
         ))}
